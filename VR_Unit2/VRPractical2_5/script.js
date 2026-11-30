@@ -11,18 +11,30 @@
 */
 
 let maze = [
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
+ "xoooo----ooooooooooooooooooox",
+ "x--------x------------------x",
+ "x--------x------------------x",
+ "x----------oo-o-------------x",
+ "x----------T----------------x",
+ "xoooooooooooooooo-----------x",
+ "x---------------x-----------x",
+ "x---------------x-----------x",
+ "x---------T-----x-----------x",
+ "x---------------x-----------x",
+ "x--o-o-o---------oooooooo---x",
+ "x-------x---------------x---x",
+ "x--T----x------o-o-o-oo-x---x",
+ "x-------x-------------------x",
+ "xoooooooo-------ooooooooo---x",
+ "x----x---------x------------x",
+ "x----x---------x------T-----x",
+ "x----x---------x------------x",
+ "xooo-x-------ooooooooooooooox",
+ "x----------------x----------x",
+ "x----------------x----------x",
+ "x----------------x----------x",
+ "xooooooooooooo-------ooooooox",
+
 ];
 
 /* Challenge 2
@@ -37,10 +49,24 @@ window.addEventListener("DOMContentLoaded",function() {
     /* Challenge 3
       Choose a technique to traverse the each character in the string.
     */ 
+ let row = maze[r];
+    let cols = row.split("");
+    for(let c = 0; c < cols.length; c++){
+      if(cols[c] == "x"){
+        new Block(c,1,r)
+      }
+      else if(cols[c] == "T"){
+        new scarecrow(c,1,r);
+      }else if(cols[c]=="o"){
+        new wall(c,1,r)
+      }
+
+
+
     /* Challenge 4
        Make an appropriate decision based on the characters you chose to enter 
        in the maze.  Create an instance of the corresponding object.
     */
   }
-
+  }
 })
